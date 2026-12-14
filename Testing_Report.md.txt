@@ -1,0 +1,28 @@
+# Articulus C++ Assignment – Testing Report
+
+## Environment
+- IDE: Visual Studio 2022
+- Language: C++
+- Graphics: OpenGL and GLUT
+- Platform: Windows
+
+## Test Results
+
+| Test Case | Expected Result | Status |
+|---|---|---|
+| Application startup | Graphics window opens | PASS |
+| Grid rendering | 400 gray points appear | PASS |
+| Circle drawing | Circle appears during mouse drag | PASS |
+| Circle rasterization | Nearby grid points turn blue | PASS |
+| New circle | Previous circle is replaced | PASS |
+| Mode switching | Both modes can be accessed | PASS |
+| Point selection | Grid points turn blue | PASS |
+| Point deselection | Selected points return to gray | PASS |
+| Best-fit circle | Circle appears around selected points | PASS |
+| Clear command | Selection and fitted circle disappear | PASS |
+
+## Conclusion
+
+The application compiled successfully and the above basic functional tests were performed.
+
+Further testing with different point distributions, circle sizes and boundary conditions is recommended.

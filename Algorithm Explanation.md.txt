@@ -1,0 +1,107 @@
+# Algorithm Explanation
+## Articulus C++ Software Engineer Assignment
+
+## 1. Problem 1 – Circle Rasterization
+
+### Grid Generation
+
+The application generates a 20 × 20 grid containing 400 points.
+
+The coordinates are calculated using:
+
+- X = (column + 1) × canvas width / 21
+- Y = (row + 1) × canvas height / 21
+
+All points initially appear gray.
+
+### Circle Drawing
+
+When the user presses the left mouse button, the application stores the mouse position as the circle center.
+
+While dragging, the radius is calculated using the Euclidean distance formula:
+
+r = √((x₂ - x₁)² + (y₂ - y₁)²)
+
+The circle preview updates as the mouse moves.
+
+### Grid Point Highlighting
+
+After the mouse button is released, the application calculates the distance between each grid point and the circle center.
+
+A grid point is highlighted blue when its distance from the circumference is within the specified tolerance.
+
+### Circle Rendering
+
+The application draws:
+- Original circle: thick blue.
+- Inner circle: thin red.
+- Outer circle: thin red.
+
+Starting another circle clears the previous result.
+
+## 2. Problem 2 – Best-Fit Circle
+
+### Point Selection
+
+Users can click individual grid points.
+
+- Gray points become blue when selected.
+- Blue points become gray when deselected.
+
+The application identifies the nearest grid point and checks whether the click is within the selection threshold.
+
+### Least-Squares Circle Fitting
+
+The application uses algebraic least-squares circle fitting.
+
+The general circle equation is:
+
+(x - a)² + (y - b)² = r²
+
+Expanding:
+
+x² + y² + Ax + By + C = 0
+
+For each selected point, the application accumulates the required sums to construct a 3 × 3 normal-equation system.
+
+### Gaussian Elimination
+
+The system is solved using Gaussian elimination with partial pivoting.
+
+Partial pivoting selects the largest available pivot in each column to improve numerical stability.
+
+### Recovering Circle Parameters
+
+After calculating A, B and C:
+
+Center X = -A / 2
+
+Center Y = -B / 2
+
+Radius = √((A² + B²) / 4 - C)
+
+The calculated center and radius are used to draw the fitted circle.
+
+### Reset Functionality
+
+Pressing C:
+- Removes selected points.
+- Removes the fitted circle.
+- Restores the grid to its initial state.
+
+## 3. Complexity
+
+| Operation | Time Complexity |
+|---|---|
+| Grid generation | O(400) |
+| Grid rendering | O(400) |
+| Nearest-point search | O(400) |
+| Circle rasterization | O(400) |
+| Least-squares calculation | O(n) |
+| Gaussian elimination | O(1) |
+
+Here, n represents the number of selected points. Gaussian elimination operates on a fixed 3 × 3 matrix.
+
+## 4. Conclusion
+
+Both mandatory problems are implemented using C++, OpenGL and GLUT. The implementation reuses the supplied Canvas framework and uses mathematical calculations for circle rasterization and fitting.
